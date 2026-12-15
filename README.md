@@ -62,9 +62,11 @@ Berikut adalah linimasa pengembangan repositori **API ApplyTrack** (`0122_API_Ap
 - **Skema Lengkap 11 Tabel MySQL, Model Eloquent & Seeder Demo** ( `287ed4a`, `0a837fd`, `61e5823` ): Migrasi seluruh 10 tabel sisa SRS v1.1 (`companies`, `skills`, `student_skills`, `vacancies`, `vacancy_skills`, `documents`, `applications`, `interviews`, `application_reviews`, `application_status_histories`), seluruh relasi Eloquent, dan `DatabaseSeeder` demo (2 Recruiter/Perusahaan, 2 Student, 15 katalog skill, 5 lowongan).
 - **Profil Student, Profil Perusahaan (403) & CRUDS #1 Skill Student** ( `cd09ef6`, `e5cadb8` ): Implementasi `/api/me`, `/api/companies` (`1 Recruiter = 1 Company` + HTTP `403`), `/api/skills`, dan CRUDS `/api/me/skills` beserta `ProfileCompanySkillApiTest` (total 11 *tests*, 92 *assertions* lulus).
 
-### Pertemuan 14–16 (16 Des – 29 Des 2026) — CRUDS #2 s.d. #5, Matching, Feedback & Dasbor *(In Progress)*
-- [ ] **CRUDS #2** Lowongan (`/api/vacancies`) + *Non-AI Skill Matching* (`skill_id` deterministik & *fallback* `FR-MATCH-03`).
-- [ ] **CRUDS #3** Dokumen PDF privat (`/api/documents`, `/download`, `<= 10 MB`, *immutable snapshot*).
+### Pertemuan 14 (15 Des 2026) — CRUDS #2 Lowongan + Non-AI Skill Matching & CRUDS #3 Dokumen PDF Privat
+- **Non-AI Skill Matching & CRUDS #2 Lowongan** ( `9e29758`, `b689b32`, `6b0088f` ): Implementasi `SkillMatchingService` (pencocokan deterministik `skill_id` + *fallback* `FR-MATCH-03` untuk lowongan tanpa syarat skill) serta `VacancyController` (CRUDS `/api/vacancies`, validasi *deadline* non-lampau untuk `OPEN`, proteksi HTTP `403`, dan arsip `CLOSED` non-hapus bila sudah ada histori lamaran).
+- **CRUDS #3 Dokumen PDF Privat & Immutable Snapshot** ( `c02acf4`, `1fec0ca` ): Implementasi `DocumentController` (`/api/documents`, `/download`, validasi `application/pdf` + `%PDF-` maksimal 10 MB, *private storage*, *immutable snapshot* `is_archived`, otorisasi unduh lintas peran) serta `VacancyDocumentApiTest` (total 14 *tests*, 163 *assertions* lulus).
+
+### Pertemuan 15–16 (16 Des – 29 Des 2026) — CRUDS #4 Lamaran, Feedback, CRUDS #5 Wawancara & Dasbor *(Planned)*
 - [ ] **CRUDS #4** Lamaran & Draft (`/api/applications`, `/submit`, `/withdraw`, `/status`, `/histories`), Feedback (`/review`), **CRUDS #5** Jadwal Wawancara (`/api/interviews`), dan Dasbor (`/api/dashboard`).
 
 ---
@@ -82,6 +84,9 @@ Berikut adalah linimasa pengembangan repositori **API ApplyTrack** (`0122_API_Ap
 | `GET / PUT` | `/api/companies` | `Bearer` (`RECRUITER`) | Lihat & ubah 1 perusahaan milik Recruiter (lintas perusahaan → `403`) |
 | `GET` | `/api/skills` | `Bearer` (Shared) | Cari katalog master `skills` berdasarkan nama/kategori |
 | `GET / POST / PUT / DELETE` | `/api/me/skills` | `Bearer` (`STUDENT`) | **CRUDS #1** Skill Student (`BEGINNER`/`INTERMEDIATE`/`ADVANCED`) |
+| `GET / POST / PUT / DELETE` | `/api/vacancies` | `Bearer` (Tulis: `RECRUITER`) | **CRUDS #2** Lowongan, pencarian/filter, arsip `CLOSED`, & *Non-AI Skill Matching* |
+| `GET / POST / PUT / DELETE` | `/api/documents` | `Bearer` (`STUDENT`) | **CRUDS #3** Dokumen PDF (`<= 10 MB`), *private storage*, & *immutable snapshot* |
+| `GET` | `/api/documents/{id}/download` | `Bearer` (Pemilik / Recruiter terkait) | Streaming unduh berkas PDF privat terotorisasi |
 
 ---
 *ApplyTrack API dikembangkan untuk Proyek Akhir Mata Kuliah Pengembangan Aplikasi Mobile (PAM) 2026 — Teknologi Informasi UMY.*
