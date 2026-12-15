@@ -13,8 +13,8 @@
 | **Program Studi** | Teknologi Informasi, Universitas Muhammadiyah Yogyakarta |
 | **Mata Kuliah** | Pengembangan Aplikasi Mobile (PAM) 2026 |
 | **Acuan Tunggal** | `SRS_ApplyTrack_PAM2026_v1.1` (11 Tabel MySQL 3NF · 5 Modul CRUDS · JWT Access/Refresh) |
-| **API Repository** | `0122_API_ApplyTrack` |
-| **Mobile Repository** | `0122_ApplyTrack` |
+| **API Repository** | [0122_API_ApplyTrack](https://github.com/FawwazDzul/0122_API_ApplyTrack) |
+| **Mobile Repository** | [0122_ApplyTrack](https://github.com/FawwazDzul/0122_ApplyTrack) |
 | **Target Selesai** | 29 Desember 2026 |
 
 ---
@@ -42,12 +42,12 @@
    php artisan key:generate
    php artisan jwt:secret
    ```
-4. Jalankan migrasi & server lokal:
+4. Jalankan migrasi, *seeder* demo, dan server lokal:
    ```bash
-   php artisan migrate
+   php artisan migrate --seed
    php artisan serve --host=127.0.0.1 --port=8000
    ```
-   *(Android Emulator mengakses endpoint melalui `http://10.0.2.2:8000/api/`.)*
+   *(Android Emulator mengakses endpoint melalui `http://10.0.2.2:8000/api/`. Akun demo hasil seeder: `student@applytrack.test`, `student2@applytrack.test`, `recruiter@applytrack.test`, `recruiter2@applytrack.test` — kata sandi `password123`.)*
 
 ---
 
@@ -64,7 +64,7 @@ Berikut adalah linimasa pengembangan repositori **API ApplyTrack** (`0122_API_Ap
 
 ### Pertemuan 14 (15 Des 2026) — CRUDS #2 Lowongan + Non-AI Skill Matching & CRUDS #3 Dokumen PDF Privat
 - **Non-AI Skill Matching & CRUDS #2 Lowongan** ( `9e29758`, `b689b32`, `6b0088f` ): Implementasi `SkillMatchingService` (pencocokan deterministik `skill_id` + *fallback* `FR-MATCH-03` untuk lowongan tanpa syarat skill) serta `VacancyController` (CRUDS `/api/vacancies`, validasi *deadline* non-lampau untuk `OPEN`, proteksi HTTP `403`, dan arsip `CLOSED` non-hapus bila sudah ada histori lamaran).
-- **CRUDS #3 Dokumen PDF Privat & Immutable Snapshot** ( `c02acf4`, `1fec0ca` ): Implementasi `DocumentController` (`/api/documents`, `/download`, validasi `application/pdf` + `%PDF-` maksimal 10 MB, *private storage*, *immutable snapshot* `is_archived`, otorisasi unduh lintas peran) serta `VacancyDocumentApiTest` (total 14 *tests*, 163 *assertions* lulus).
+- **CRUDS #3 Dokumen PDF Privat & Immutable Snapshot** ( `c02acf4`, `1fec0ca`, `5cbbb8a` ): Implementasi `DocumentController` (`/api/documents`, `/download`, validasi `application/pdf` + `%PDF-` maksimal 10 MB, *private storage*, *immutable snapshot* `is_archived`, otorisasi unduh lintas peran) serta `VacancyDocumentApiTest` (total 14 *tests*, 163 *assertions* lulus).
 
 ### Pertemuan 15–16 (16 Des – 29 Des 2026) — CRUDS #4 Lamaran, Feedback, CRUDS #5 Wawancara & Dasbor *(Planned)*
 - [ ] **CRUDS #4** Lamaran & Draft (`/api/applications`, `/submit`, `/withdraw`, `/status`, `/histories`), Feedback (`/review`), **CRUDS #5** Jadwal Wawancara (`/api/interviews`), dan Dasbor (`/api/dashboard`).
