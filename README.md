@@ -55,15 +55,15 @@
 
 Berikut adalah linimasa pengembangan repositori **API ApplyTrack** (`0122_API_ApplyTrack`) berdasarkan riwayat *git commit* riil:
 
-### Pertemuan 12–13 (15 Des 2026) — Inisialisasi Laravel, MySQL & Modul Auth JWT
-- **Inisialisasi Proyek Laravel 12** ( `021ec32` ): *Scaffolding* kerangka proyek Laravel 12, konfigurasi PHPUnit, dan struktur dasar REST API.
+### Pertemuan 12–13 (15 Des 2026) — Inisialisasi Laravel, MySQL, Auth JWT, 11 Tabel & CRUDS #1
+- **Inisialisasi Proyek Laravel 12** ( `021ec32`, `b21b25a` ): *Scaffolding* kerangka proyek Laravel 12, konfigurasi PHPUnit, dan dokumentasi `README.md`.
 - **Konfigurasi MySQL, JWT Guard & Skema `users` SRS** ( `1751158` ): Penyiapan `.env.example` MySQL (`applytrack_db`), pemasangan `php-open-source-saver/jwt-auth` (`JWT_TTL=30`, `JWT_REFRESH_TTL=10080`), *guard* `api`, migrasi tabel `users` (`password_hash`, `role ENUM`, `phone`, `bio`), `User` (`JWTSubject`), dan `UserFactory`.
-- **Endpoint Auth JWT, Middleware & Pengujian** ( `64dfc43` ): Implementasi `/api/register` (khusus `STUDENT`, tolak manipulasi peran), `/api/login`, `/api/refresh` (rotasi *refresh token*), `/api/logout` (pencabutan *access* & *refresh token*), middleware `jwt.access` & `role`, serta 5 *feature test* `AuthApiTest` (37 *assertions* lulus).
+- **Endpoint Auth JWT, Middleware & Pengujian** ( `64dfc43` ): Implementasi `/api/register` (khusus `STUDENT`, tolak manipulasi peran), `/api/login`, `/api/refresh` (rotasi *refresh token*), `/api/logout` (pencabutan *access* & *refresh token*), middleware `jwt.access` & `role`, serta 5 *feature test* `AuthApiTest`.
+- **Skema Lengkap 11 Tabel MySQL, Model Eloquent & Seeder Demo** ( `287ed4a`, `0a837fd`, `61e5823` ): Migrasi seluruh 10 tabel sisa SRS v1.1 (`companies`, `skills`, `student_skills`, `vacancies`, `vacancy_skills`, `documents`, `applications`, `interviews`, `application_reviews`, `application_status_histories`), seluruh relasi Eloquent, dan `DatabaseSeeder` demo (2 Recruiter/Perusahaan, 2 Student, 15 katalog skill, 5 lowongan).
+- **Profil Student, Profil Perusahaan (403) & CRUDS #1 Skill Student** ( `cd09ef6`, `e5cadb8` ): Implementasi `/api/me`, `/api/companies` (`1 Recruiter = 1 Company` + HTTP `403`), `/api/skills`, dan CRUDS `/api/me/skills` beserta `ProfileCompanySkillApiTest` (total 11 *tests*, 92 *assertions* lulus).
 
-### Pertemuan 14–16 (16 Des – 29 Des 2026) — Skema 11 Tabel, 5 Modul CRUDS & Seeder Demo *(Planned)*
-- [ ] Migrasi lengkap 10 tabel sisa SRS v1.1 (`companies`, `skills`, `student_skills`, `vacancies`, `vacancy_skills`, `documents`, `applications`, `interviews`, `application_reviews`, `application_status_histories`) + `DatabaseSeeder` demo.
-- [ ] Modul Profil Student (`/api/me`) & **CRUDS #1** Skill Student (`/api/skills`, `/api/me/skills`).
-- [ ] Modul Profil Perusahaan Recruiter (`/api/companies` — `1 Recruiter = 1 Company`) & **CRUDS #2** Lowongan (`/api/vacancies`) + *Non-AI Skill Matching*.
+### Pertemuan 14–16 (16 Des – 29 Des 2026) — CRUDS #2 s.d. #5, Matching, Feedback & Dasbor *(In Progress)*
+- [ ] **CRUDS #2** Lowongan (`/api/vacancies`) + *Non-AI Skill Matching* (`skill_id` deterministik & *fallback* `FR-MATCH-03`).
 - [ ] **CRUDS #3** Dokumen PDF privat (`/api/documents`, `/download`, `<= 10 MB`, *immutable snapshot*).
 - [ ] **CRUDS #4** Lamaran & Draft (`/api/applications`, `/submit`, `/withdraw`, `/status`, `/histories`), Feedback (`/review`), **CRUDS #5** Jadwal Wawancara (`/api/interviews`), dan Dasbor (`/api/dashboard`).
 
@@ -78,6 +78,10 @@ Berikut adalah linimasa pengembangan repositori **API ApplyTrack** (`0122_API_Ap
 | `POST` | `/api/login` | Publik | Login `STUDENT`/`RECRUITER` → `access_token` (30m) + `refresh_token` (7h) |
 | `POST` | `/api/refresh` | `refresh_token` | Rotasi *refresh token* & terbitkan *access token* baru |
 | `POST` | `/api/logout` | `Bearer access_token` | Cabut (*blacklist*) *access token* dan *refresh token* |
+| `GET / PUT` | `/api/me` | `Bearer` (`PUT`: `STUDENT`) | Lihat & perbarui profil pribadi Student |
+| `GET / PUT` | `/api/companies` | `Bearer` (`RECRUITER`) | Lihat & ubah 1 perusahaan milik Recruiter (lintas perusahaan → `403`) |
+| `GET` | `/api/skills` | `Bearer` (Shared) | Cari katalog master `skills` berdasarkan nama/kategori |
+| `GET / POST / PUT / DELETE` | `/api/me/skills` | `Bearer` (`STUDENT`) | **CRUDS #1** Skill Student (`BEGINNER`/`INTERMEDIATE`/`ADVANCED`) |
 
 ---
 *ApplyTrack API dikembangkan untuk Proyek Akhir Mata Kuliah Pengembangan Aplikasi Mobile (PAM) 2026 — Teknologi Informasi UMY.*
