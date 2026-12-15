@@ -4,6 +4,9 @@ namespace App\Models;
 
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
@@ -69,5 +72,26 @@ class User extends Authenticatable implements JWTSubject
     public function isRecruiter(): bool
     {
         return $this->role === self::ROLE_RECRUITER;
+    }
+
+    public function company(): HasOne
+    {
+        return $this->hasOne(Company::class, 'recruiter_id');
+    }
+
+    public function skills(): BelongsToMany
+    {
+        return $this->belongsToMany(Skill::class, 'student_skills', 'student_id', 'skill_id')
+            ->withPivot('proficiency_level');
+    }
+
+    public function documents(): HasMany
+    {
+        return $this->hasMany(Document::class, 'user_id');
+    }
+
+    public function applications(): HasMany
+    {
+        return $this->hasMany(Application::class, 'student_id');
     }
 }
