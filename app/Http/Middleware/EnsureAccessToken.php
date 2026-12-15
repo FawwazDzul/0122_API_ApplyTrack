@@ -13,7 +13,7 @@ class EnsureAccessToken
     public function handle(Request $request, Closure $next): Response
     {
         try {
-            $payload = JWTAuth::parseToken()->getPayload();
+            $payload = JWTAuth::setRequest($request)->parseToken()->getPayload();
 
             if ($payload->get('type') !== 'access') {
                 return response()->json([
