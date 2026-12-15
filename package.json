@@ -3,6 +3,8 @@
     "private": true,
     "type": "module",
     "scripts": {
+        "start": "start-api.bat",
+        "stop:db": "\"C:\\xampp\\mysql\\bin\\mysqladmin.exe\" -u root shutdown",
         "build": "vite build",
         "dev": "vite"
     },
